@@ -6,7 +6,7 @@ import Toast from 'react-native-toast-message';
 
 // ⚠️ Replace with your backend URL
 // const backendURL = 'http://10.0.2.2:8001';
-const backendURL = 'http://10.57.4.50:8001';
+const backendURL = 'http://10.90.232.189:8001';
 
 const AuthContext = createContext();
 
@@ -99,7 +99,7 @@ const AuthProviderContent = ({ children }) => {
           text1: 'Login successful',
         });
 
-        navigation.navigate('Home');
+        // navigation.navigate('Home');
       }
     } catch (error) {
       Toast.show({
@@ -114,6 +114,23 @@ const AuthProviderContent = ({ children }) => {
   // ✅ LOGOUT
   const logout = async () => {
     try {
+      const credentials = await Keychain.getGenericPassword();
+
+      const token = credentials?.password;
+
+      if (token) {
+        await axios.post(
+          `${backendURL}/api/auth/logout`,
+          {},
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
+        );
+      }
+
+      // 🔥 Always clear local session
       await Keychain.resetGenericPassword();
       setUser(null);
 
@@ -122,11 +139,17 @@ const AuthProviderContent = ({ children }) => {
         text1: 'Logged out',
       });
 
-      navigation.navigate('Login');
+      navigation.navigate('Home');
     } catch (error) {
+      console.log(error);
+
+      // 🔥 STILL logout locally even if API fails
+      await Keychain.resetGenericPassword();
+      setUser(null);
+
       Toast.show({
         type: 'error',
-        text1: 'Logout failed',
+        text1: 'Logout failed (local logout done)',
       });
     }
   };
