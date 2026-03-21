@@ -30,14 +30,16 @@ const ForgotPassword = ({ navigation }) => {
     <SafeAreaView className="flex-1 bg-gray-900">
       <StatusBar barStyle="light-content" backgroundColor="#111827" />
       <KeyboardAwareScrollView
-        contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
+        enableOnAndroid
+        extraScrollHeight={20}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ flexGrow: 1 }}
         className="p-4"
       >
         <Animated.View
           entering={FadeInUp.duration(500)}
-          className="bg-gray-800 p-6 rounded-xl w-full"
+          className="bg-gray-800 p-6 rounded-xl w-full mt-10"
         >
           <TouchableOpacity
             onPress={() => navigation.goBack()}
@@ -48,10 +50,12 @@ const ForgotPassword = ({ navigation }) => {
           </TouchableOpacity>
 
           <View className="items-center mb-8">
-            <View className="w-16 h-16 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-full items-center justify-center mb-4">
+            <View className="w-16 h-16 bg-purple-600 rounded-full items-center justify-center mb-4">
               <Icon name="email" size={32} color="white" />
             </View>
-            <Text className="text-3xl font-bold text-white mb-2">Reset Password</Text>
+            <Text className="text-3xl font-bold text-white mb-2">
+              Reset Password
+            </Text>
             <Text className="text-gray-400 text-center">
               Enter your email to receive a reset link
             </Text>
@@ -74,14 +78,12 @@ const ForgotPassword = ({ navigation }) => {
             <TouchableOpacity
               onPress={handleSubmit}
               disabled={loading}
-              className="bg-gradient-to-r from-purple-600 to-indigo-600 py-3 rounded-lg items-center"
+              className="bg-purple-600 py-3 rounded-lg items-center"
               activeOpacity={0.8}
             >
-              {loading ? (
-                <Text className="text-white font-semibold">Sending...</Text>
-              ) : (
-                <Text className="text-white font-semibold">Send Reset Link</Text>
-              )}
+              <Text className="text-white font-semibold">
+                {loading ? 'Sending...' : 'Send Reset Link'}
+              </Text>
             </TouchableOpacity>
           </View>
 

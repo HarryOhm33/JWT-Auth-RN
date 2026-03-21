@@ -1,26 +1,28 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StatusBar,
-} from 'react-native';
+import { View, Text, TouchableOpacity, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Animated, { FadeInUp } from 'react-native-reanimated';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { useAuth } from '../contexts/AuthContext'; // ⭐ import
+import { useAuth } from '../contexts/AuthContext';
 
 const Home = ({ navigation }) => {
-  const { user } = useAuth(); // ⭐ get user
+  const { user } = useAuth();
 
   return (
     <SafeAreaView className="flex-1 bg-gray-900">
       <StatusBar barStyle="light-content" backgroundColor="#111827" />
-
-      <View className="flex-1 justify-center p-4">
+      <KeyboardAwareScrollView
+        enableOnAndroid
+        extraScrollHeight={20}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ flexGrow: 1 }}
+        className="p-4"
+      >
         <Animated.View
           entering={FadeInUp.duration(500)}
-          className="items-center"
+          className="items-center justify-center flex-1"
         >
           {/* Icon */}
           <View className="w-20 h-20 bg-purple-600 rounded-full items-center justify-center mb-6">
@@ -32,13 +34,13 @@ const Home = ({ navigation }) => {
             Welcome to Our Platform
           </Text>
 
-          <Text className="text-lg text-gray-400 text-center mb-8">
+          <Text className="text-lg text-gray-400 text-center mb-8 px-4">
             Discover amazing features and services designed to help you succeed
             in your journey.
           </Text>
 
-          <View className="w-full space-y-3">
-            {/* 🔥 IF USER LOGGED IN */}
+          <View className="w-full space-y-3 px-4">
+            {/* IF USER LOGGED IN */}
             {user ? (
               <>
                 <TouchableOpacity
@@ -64,7 +66,7 @@ const Home = ({ navigation }) => {
               </>
             ) : (
               <>
-                {/* 🔥 NOT LOGGED IN */}
+                {/* NOT LOGGED IN */}
                 <TouchableOpacity
                   onPress={() => navigation.navigate('Signup')}
                   className="bg-purple-600 py-3 rounded-lg flex-row items-center justify-center"
@@ -89,7 +91,7 @@ const Home = ({ navigation }) => {
             )}
           </View>
         </Animated.View>
-      </View>
+      </KeyboardAwareScrollView>
     </SafeAreaView>
   );
 };

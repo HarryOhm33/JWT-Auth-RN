@@ -35,18 +35,24 @@ const Signup = ({ navigation }) => {
     <SafeAreaView className="flex-1 bg-gray-900">
       <StatusBar barStyle="light-content" backgroundColor="#111827" />
       <KeyboardAwareScrollView
-        contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
+        enableOnAndroid
+        extraScrollHeight={20}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ flexGrow: 1 }}
         className="p-4"
       >
         <Animated.View
           entering={FadeInUp.duration(500)}
-          className="bg-gray-800 p-6 rounded-xl w-full"
+          className="bg-gray-800 p-6 rounded-xl w-full mt-10"
         >
           <View className="items-center mb-8">
-            <Text className="text-3xl font-bold text-white mb-2">Create Account</Text>
-            <Text className="text-gray-400">Join us and start your journey</Text>
+            <Text className="text-3xl font-bold text-white mb-2">
+              Create Account
+            </Text>
+            <Text className="text-gray-400">
+              Join us and start your journey
+            </Text>
           </View>
 
           <View className="space-y-4">
@@ -103,7 +109,9 @@ const Signup = ({ navigation }) => {
                 onChangeText={setConfirmPassword}
                 secureTextEntry={!showConfirmPassword}
               />
-              <TouchableOpacity onPress={() => setShowConfirmPassword(!showConfirmPassword)}>
+              <TouchableOpacity
+                onPress={() => setShowConfirmPassword(!showConfirmPassword)}
+              >
                 <Icon
                   name={showConfirmPassword ? 'visibility-off' : 'visibility'}
                   size={20}
@@ -116,14 +124,12 @@ const Signup = ({ navigation }) => {
           <TouchableOpacity
             onPress={handleSubmit}
             disabled={loading}
-            className="bg-gradient-to-r from-purple-600 to-indigo-600 py-3 rounded-lg items-center mt-6"
+            className="bg-purple-600 py-3 rounded-lg items-center mt-6"
             activeOpacity={0.8}
           >
-            {loading ? (
-              <Text className="text-white font-semibold">Signing up...</Text>
-            ) : (
-              <Text className="text-white font-semibold">Sign Up</Text>
-            )}
+            <Text className="text-white font-semibold">
+              {loading ? 'Signing up...' : 'Sign Up'}
+            </Text>
           </TouchableOpacity>
 
           <View className="mt-6 items-center">
@@ -143,4 +149,4 @@ const Signup = ({ navigation }) => {
   );
 };
 
-export default Signup;  
+export default Signup;

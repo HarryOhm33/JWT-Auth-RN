@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  StatusBar,
-} from 'react-native';
+import { View, Text, ScrollView, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../contexts/AuthContext';
 import Animated, { FadeInUp, FadeIn } from 'react-native-reanimated';
@@ -16,7 +11,11 @@ const Profile = () => {
   return (
     <SafeAreaView className="flex-1 bg-gray-900">
       <StatusBar barStyle="light-content" backgroundColor="#111827" />
-      <ScrollView className="flex-1 p-4">
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        className="flex-1 p-4"
+        contentContainerStyle={{ paddingBottom: 20 }}
+      >
         <Animated.View
           entering={FadeInUp.duration(500)}
           className="bg-gray-800 rounded-xl overflow-hidden"
@@ -28,8 +27,10 @@ const Profile = () => {
                 <Icon name="person" size={32} color="white" />
               </View>
               <View>
-                <Text className="text-2xl font-bold text-white">Your Profile</Text>
-                <Text className="text-purple-200">
+                <Text className="text-2xl font-bold text-white">
+                  Your Profile
+                </Text>
+                <Text className="text-purple-200 mt-1">
                   Personal information and account details
                 </Text>
               </View>
@@ -48,13 +49,17 @@ const Profile = () => {
                   </Text>
                 </View>
                 <View className="space-y-3">
-                  <View className="flex-row justify-between p-3 bg-gray-600 rounded-lg">
+                  <View className="flex-row justify-between items-center p-3 bg-gray-600 rounded-lg">
                     <Text className="font-medium text-gray-300">Name</Text>
-                    <Text className="text-white font-semibold">{user.name}</Text>
+                    <Text className="text-white font-semibold flex-1 text-right ml-4">
+                      {user?.name}
+                    </Text>
                   </View>
-                  <View className="flex-row justify-between p-3 bg-gray-600 rounded-lg">
+                  <View className="flex-row justify-between items-center p-3 bg-gray-600 rounded-lg">
                     <Text className="font-medium text-gray-300">Email</Text>
-                    <Text className="text-white font-semibold">{user.email}</Text>
+                    <Text className="text-white font-semibold flex-1 text-right ml-4">
+                      {user?.email}
+                    </Text>
                   </View>
                 </View>
               </View>
@@ -67,7 +72,7 @@ const Profile = () => {
                     Account Status
                   </Text>
                 </View>
-                <View className="flex-row justify-between p-3 bg-gray-600 rounded-lg">
+                <View className="flex-row justify-between items-center p-3 bg-gray-600 rounded-lg">
                   <Text className="font-medium text-gray-300">Status</Text>
                   <View className="flex-row items-center">
                     <View className="w-2 h-2 bg-green-400 rounded-full mr-2" />
@@ -84,8 +89,10 @@ const Profile = () => {
                     Account Details
                   </Text>
                 </View>
-                <View className="flex-row justify-between p-3 bg-gray-600 rounded-lg">
-                  <Text className="font-medium text-gray-300">Member Since</Text>
+                <View className="flex-row justify-between items-center p-3 bg-gray-600 rounded-lg">
+                  <Text className="font-medium text-gray-300">
+                    Member Since
+                  </Text>
                   <Text className="text-white font-semibold">
                     {new Date().toLocaleDateString('en-US', {
                       year: 'numeric',

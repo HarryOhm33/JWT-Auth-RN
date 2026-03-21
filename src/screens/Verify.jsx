@@ -1,10 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Text,
-  StatusBar,
-} from 'react-native';
+import { View, Text, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { useAuth } from '../contexts/AuthContext';
 import Animated, { FadeIn, FadeInUp } from 'react-native-reanimated';
 import Icon from 'react-native-vector-icons/MaterialIcons';
@@ -18,6 +15,14 @@ const Verify = ({ navigation, route }) => {
   const { token, email } = route.params || {};
 
   useEffect(() => {
+    if (!token || !email) {
+      setMessage('Invalid verification link');
+      setIsSuccess(false);
+      setLoading(false);
+      setTimeout(() => navigation.navigate('Signup'), 3000);
+      return;
+    }
+
     const verifyAccount = async () => {
       try {
         const res = await verify(token, email);
@@ -55,17 +60,21 @@ const Verify = ({ navigation, route }) => {
   return (
     <SafeAreaView className="flex-1 bg-gray-900">
       <StatusBar barStyle="light-content" backgroundColor="#111827" />
-      <View className="flex-1 justify-center p-4">
+      <KeyboardAwareScrollView
+        enableOnAndroid
+        extraScrollHeight={20}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
+        className="p-4"
+      >
         <Animated.View
           entering={FadeInUp.duration(500)}
-          className="bg-gray-800 p-6 rounded-xl items-center"
+          className="bg-gray-800 p-6 rounded-xl w-full"
         >
           {loading ? (
-            <View className="items-center">
-              <Animated.View
-                entering={FadeIn}
-                className="mb-4"
-              >
+            <View className="items-center py-8">
+              <Animated.View entering={FadeIn} className="mb-4">
                 <Icon name="refresh" size={48} color="#8b5cf6" />
               </Animated.View>
               <Text className="text-xl font-semibold text-white mb-2">
@@ -76,7 +85,10 @@ const Verify = ({ navigation, route }) => {
               </Text>
             </View>
           ) : (
-            <Animated.View entering={FadeIn.delay(200)} className="items-center">
+            <Animated.View
+              entering={FadeIn.delay(200)}
+              className="items-center py-4"
+            >
               <View
                 className={`w-16 h-16 rounded-full items-center justify-center mb-4 ${
                   isSuccess ? 'bg-green-500/20' : 'bg-red-500/20'
@@ -102,7 +114,7 @@ const Verify = ({ navigation, route }) => {
             </Animated.View>
           )}
         </Animated.View>
-      </View>
+      </KeyboardAwareScrollView>
     </SafeAreaView>
   );
 };

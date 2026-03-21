@@ -19,13 +19,19 @@ const Login = ({ navigation }) => {
   const { login, loading } = useAuth();
 
   const handleLogin = async () => {
-    await login(email, password);
+    const success = await login(email, password);
+
+    if (success) {
+      // Navigation handled in AuthContext
+    } else {
+      setEmail('');
+      setPassword('');
+    }
   };
 
   return (
     <SafeAreaView className="flex-1 bg-gray-900">
       <StatusBar barStyle="light-content" backgroundColor="#111827" />
-
       <KeyboardAwareScrollView
         enableOnAndroid
         extraScrollHeight={20}
@@ -43,14 +49,10 @@ const Login = ({ navigation }) => {
             <View className="w-16 h-16 bg-purple-600 rounded-full items-center justify-center mb-4">
               <Icon name="login" size={32} color="white" />
             </View>
-
             <Text className="text-3xl font-bold text-white mb-2">
               Welcome Back
             </Text>
-
-            <Text className="text-gray-400">
-              Log in to your account
-            </Text>
+            <Text className="text-gray-400">Log in to your account</Text>
           </View>
 
           {/* Inputs */}
@@ -80,9 +82,7 @@ const Login = ({ navigation }) => {
                 onChangeText={setPassword}
                 secureTextEntry={!showPassword}
               />
-              <TouchableOpacity
-                onPress={() => setShowPassword(!showPassword)}
-              >
+              <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
                 <Icon
                   name={showPassword ? 'visibility-off' : 'visibility'}
                   size={20}
@@ -97,9 +97,7 @@ const Login = ({ navigation }) => {
             onPress={() => navigation.navigate('ForgotPassword')}
             className="items-end mt-2"
           >
-            <Text className="text-sm text-purple-400">
-              Forgot Password?
-            </Text>
+            <Text className="text-sm text-purple-400">Forgot Password?</Text>
           </TouchableOpacity>
 
           {/* Login Button */}

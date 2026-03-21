@@ -16,13 +16,12 @@ import ForgotPassword from './src/screens/ForgotPassword';
 import ResetPassword from './src/screens/ResetPassword';
 import Profile from './src/screens/Profile';
 
-// Optional Navbar
 import Navbar from './src/components/Navbar';
 
 const Stack = createNativeStackNavigator();
 
 //
-// 🔐 AUTH STACK (Not logged in)
+// 🔐 AUTH STACK (Logged out)
 //
 const AuthStack = () => (
   <Stack.Navigator
@@ -52,19 +51,31 @@ const AppStack = () => (
       ),
     }}
   >
-    <Stack.Screen name="Home" component={Home} />
     <Stack.Screen name="Dashboard" component={Dashboard} />
+    <Stack.Screen name="Home" component={Home} />
     <Stack.Screen name="Profile" component={Profile} />
   </Stack.Navigator>
 );
 
 //
-// 🧠 ROOT NAVIGATION LOGIC
+// 🔗 DEEP LINKING
+//
+const linking = {
+  prefixes: ['auth-app://'],
+  config: {
+    screens: {
+      Verify: 'verify',
+      ResetPassword: 'reset-password',
+    },
+  },
+};
+
+//
+// 🧠 ROOT NAVIGATION
 //
 const RootNavigator = () => {
   const { user, loading } = useAuth();
 
-  // 🔄 Show loader while checking session
   if (loading) {
     return (
       <View className="flex-1 items-center justify-center bg-black">
@@ -73,7 +84,6 @@ const RootNavigator = () => {
     );
   }
 
-  // 🔀 Switch navigation based on auth
   return user ? <AppStack /> : <AuthStack />;
 };
 
@@ -83,7 +93,7 @@ const RootNavigator = () => {
 const App = () => {
   return (
     <>
-      <NavigationContainer>
+      <NavigationContainer linking={linking}>
         <AuthProvider>
           <RootNavigator />
         </AuthProvider>

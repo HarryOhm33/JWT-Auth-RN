@@ -11,21 +11,27 @@ import { useAuth } from '../contexts/AuthContext';
 import Animated, { FadeInUp, FadeIn } from 'react-native-reanimated';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
-const Dashboard = () => {
+const Dashboard = ({ navigation }) => {
   const { user } = useAuth();
 
   return (
     <SafeAreaView className="flex-1 bg-gray-900">
       <StatusBar barStyle="light-content" backgroundColor="#111827" />
-      <ScrollView className="flex-1 p-4">
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        className="flex-1 p-4"
+        contentContainerStyle={{ paddingBottom: 20 }}
+      >
         <Animated.View
           entering={FadeInUp.duration(500)}
-          className="bg-gray-800 rounded-xl overflow-hidden mb-4"
+          className="bg-gray-800 rounded-xl overflow-hidden"
         >
           {/* Header */}
           <View className="p-6 bg-gradient-to-r from-purple-600 to-indigo-600">
             <Text className="text-3xl font-bold text-white">Dashboard</Text>
-            <Text className="text-purple-200">Welcome to your personal space</Text>
+            <Text className="text-purple-200 mt-1">
+              Welcome to your personal space
+            </Text>
           </View>
 
           {user && (
@@ -43,11 +49,12 @@ const Dashboard = () => {
               {/* Profile Link */}
               <Animated.View entering={FadeIn.delay(300)} className="mb-6">
                 <TouchableOpacity
+                  onPress={() => navigation.navigate('Profile')}
                   className="bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-3 rounded-lg flex-row items-center"
                   activeOpacity={0.8}
                 >
                   <Icon name="person" size={20} color="white" />
-                  <Text className="text-white font-medium ml-2 mr-auto">
+                  <Text className="text-white font-medium ml-2 flex-1">
                     View Your Profile
                   </Text>
                   <Icon name="arrow-forward" size={16} color="white" />
@@ -55,7 +62,10 @@ const Dashboard = () => {
               </Animated.View>
 
               {/* Account Status */}
-              <Animated.View entering={FadeIn.delay(400)} className="bg-gray-700 rounded-lg p-6">
+              <Animated.View
+                entering={FadeIn.delay(400)}
+                className="bg-gray-700 rounded-lg p-6"
+              >
                 <View className="flex-row items-center justify-between mb-4">
                   <Text className="text-xl font-semibold text-white">
                     Account Status

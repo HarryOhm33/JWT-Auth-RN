@@ -1,11 +1,5 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StatusBar,
-  Modal,
-} from 'react-native';
+import { View, Text, TouchableOpacity, StatusBar, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../contexts/AuthContext';
 import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated';
@@ -23,12 +17,12 @@ const Navbar = ({ navigation, currentRoute }) => {
     setIsMobileMenuOpen(false);
   };
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     closeMobileMenu();
   };
 
-  const handleNavigation = (screen) => {
+  const handleNavigation = screen => {
     navigation.navigate(screen);
     closeMobileMenu();
   };
@@ -36,9 +30,7 @@ const Navbar = ({ navigation, currentRoute }) => {
   // Navigation items based on authentication state
   const getNavItems = () => {
     if (loading) {
-      return [
-        { screen: 'Home', label: 'Home', icon: 'home' },
-      ];
+      return [{ screen: 'Home', label: 'Home', icon: 'home' }];
     }
 
     if (user) {
@@ -58,7 +50,7 @@ const Navbar = ({ navigation, currentRoute }) => {
 
   const navItems = getNavItems();
 
-  const isActive = (screen) => {
+  const isActive = screen => {
     return currentRoute === screen;
   };
 
@@ -69,20 +61,21 @@ const Navbar = ({ navigation, currentRoute }) => {
         <View className="border-b border-gray-700">
           <View className="flex-row justify-between items-center h-16 px-4">
             {/* Logo/Brand */}
-            <TouchableOpacity onPress={() => navigation.navigate('Home')}>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('Home')}
+              activeOpacity={0.7}
+            >
               <Text className="text-xl font-bold">
                 <Text className="text-purple-500">Auth</Text>
                 <Text className="text-indigo-500">App</Text>
               </Text>
             </TouchableOpacity>
 
-            {/* Desktop Navigation - Hidden on mobile */}
-            <View className="hidden md:flex-row md:items-center" />
-
             {/* Mobile menu button */}
             <TouchableOpacity
               onPress={toggleMobileMenu}
               className="p-2 rounded-md"
+              activeOpacity={0.7}
             >
               <Icon
                 name={isMobileMenuOpen ? 'close' : 'menu'}
@@ -110,15 +103,16 @@ const Navbar = ({ navigation, currentRoute }) => {
             <Animated.View
               entering={FadeInDown.duration(200)}
               exiting={FadeOut.duration(200)}
-              className="absolute top-16 right-2 bg-gray-800 border border-gray-700 rounded-lg w-48 overflow-hidden"
+              className="absolute top-16 right-2 bg-gray-800 border border-gray-700 rounded-lg w-48 overflow-hidden shadow-lg"
             >
-              {navItems.map((item) => (
+              {navItems.map(item => (
                 <TouchableOpacity
                   key={item.screen}
                   onPress={() => handleNavigation(item.screen)}
                   className={`flex-row items-center px-4 py-3 ${
                     isActive(item.screen) ? 'bg-gray-900' : ''
                   }`}
+                  activeOpacity={0.7}
                 >
                   <Icon
                     name={item.icon}
@@ -139,16 +133,17 @@ const Navbar = ({ navigation, currentRoute }) => {
               {user && !loading && (
                 <TouchableOpacity
                   onPress={handleLogout}
-                  className="flex-row items-center px-4 py-3"
+                  className="flex-row items-center px-4 py-3 border-t border-gray-700"
+                  activeOpacity={0.7}
                 >
-                  <Icon name="logout" size={20} color="#9ca3af" />
-                  <Text className="ml-3 text-gray-300">Logout</Text>
+                  <Icon name="logout" size={20} color="#ef4444" />
+                  <Text className="ml-3 text-red-400">Logout</Text>
                 </TouchableOpacity>
               )}
 
               {/* Show loading indicator during authentication */}
               {loading && (
-                <View className="flex-row items-center px-4 py-3">
+                <View className="flex-row items-center px-4 py-3 border-t border-gray-700">
                   <Icon name="refresh" size={20} color="#9ca3af" />
                   <Text className="ml-3 text-gray-400">Authenticating...</Text>
                 </View>
