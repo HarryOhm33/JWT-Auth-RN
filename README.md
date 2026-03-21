@@ -72,7 +72,7 @@ npm run android
 👉 Backend for this project:
 
 ```md
-https://github.com/YOUR_USERNAME/YOUR_BACKEND_REPO
+https://github.com/HarryOhm33/JWT-Auth
 ```
 
 > Replace with your actual backend GitHub repo link.
@@ -97,6 +97,7 @@ https://github.com/YOUR_USERNAME/YOUR_BACKEND_REPO
 ```
 src/
  ├── components/
+ │    └── Navbar.jsx
  ├── contexts/
  │    └── AuthContext.jsx
  ├── screens/
@@ -192,11 +193,3 @@ android/app/build/outputs/bundle/release/app-release.aab
 # 👨‍💻 Author
 
 Hari Om 🚀
-
-```
-
-```
-
-```
-
-```
