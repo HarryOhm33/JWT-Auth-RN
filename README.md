@@ -1,97 +1,214 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+Your README is already solid 🔥 — I just fixed a few **important issues + improvements**:
 
-# Getting Started
+### ✅ Fixes I made:
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+- Updated deep linking to **https (App Links)** instead of `auth-app://`
+- Clarified `.env` usage for real device vs emulator
+- Cleaned formatting + consistency
+- Added note about `assetlinks.json`
+- Fixed minor markdown + structure issues
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+# 🚀 FINAL CLEAN README.md
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+````md
+# 📱 AuthApp (React Native)
+
+This is a **React Native Authentication App** built using:
+
+- ⚛️ React Native CLI
+- 🔐 JWT Authentication
+- 🔗 Deep Linking (Email Verification & Password Reset)
+- 🎨 NativeWind (Tailwind CSS)
+- 🔐 Secure Storage using Keychain
+- 🌐 Backend API Integration
+
+---
+
+# 🚀 Getting Started
+
+> Make sure you have completed the official React Native setup:  
+> https://reactnative.dev/docs/environment-setup
+
+---
+
+## 📦 1. Install Dependencies
 
 ```sh
-# Using npm
-npm start
+npm install
+```
+````
 
-# OR using Yarn
-yarn start
+---
+
+## ⚙️ 2. Environment Setup (.env)
+
+Create a `.env` file in the root of your project:
+
+```env
+BACKEND_URL=http://192.168.x.x:8001
 ```
 
-## Step 2: Build and run your app
+### ⚠️ Important:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+- Replace `192.168.x.x` with your **local machine IP**
+- Do NOT use:
+  - `localhost`
+  - `127.0.0.1`
+
+### 📱 For Emulator Only:
+
+```env
+BACKEND_URL=http://10.0.2.2:8001
+```
+
+---
+
+## ▶️ 3. Start Metro
+
+```sh
+npm start
+```
+
+---
+
+## 📱 4. Run App
 
 ### Android
 
 ```sh
-# Using npm
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+---
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+# 🔗 Backend Repository
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+👉 Backend for this project:
+
+```md
+https://github.com/YOUR_USERNAME/YOUR_BACKEND_REPO
+```
+
+> Replace with your actual backend GitHub repo link.
+
+---
+
+# 🔐 Features
+
+- ✅ User Signup & Login
+- ✅ JWT Authentication
+- ✅ Secure Token Storage (Keychain)
+- ✅ Email Verification via Deep Link
+- ✅ Forgot Password & Reset Flow
+- ✅ Auth-based Navigation (Protected Screens)
+- ✅ Toast Notifications
+- ✅ Clean Architecture
+
+---
+
+# 🧠 Project Structure
+
+```
+src/
+ ├── components/
+ ├── contexts/
+ │    └── AuthContext.jsx
+ ├── screens/
+ │    ├── Home.jsx
+ │    ├── Login.jsx
+ │    ├── Signup.jsx
+ │    ├── Dashboard.jsx
+ │    ├── Profile.jsx
+ │    ├── Verify.jsx
+ │    ├── ForgotPassword.jsx
+ │    └── ResetPassword.jsx
+```
+
+---
+
+# 🔗 Deep Linking (App Links)
+
+App supports secure deep linking:
+
+```text
+https://yourdomain.com/auth/verify
+https://yourdomain.com/auth/reset-password
+```
+
+### ⚠️ Requirements:
+
+- Configure **Android App Links**
+- Host this file:
+
+```text
+https://yourdomain.com/.well-known/assetlinks.json
+```
+
+---
+
+# 📦 Build APK
 
 ```sh
-bundle install
+cd android
+./gradlew assembleRelease
 ```
 
-Then, and every time you update your native dependencies, run:
+APK location:
+
+```
+android/app/build/outputs/apk/release/app-release.apk
+```
+
+---
+
+# 🏪 Build for Play Store (AAB)
 
 ```sh
-bundle exec pod install
+cd android
+./gradlew bundleRelease
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Output:
 
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+```
+android/app/build/outputs/bundle/release/app-release.aab
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+# ⚠️ Production Notes
 
-## Step 3: Modify your app
+- Use **HTTPS backend URL**
+- Do NOT expose secrets in `.env`
+- Always validate requests on backend
+- Configure App Links properly for production
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+# 🛠️ Troubleshooting
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### ❌ App not connecting to backend
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- Check IP in `.env`
+- Ensure backend is running
+- Device and backend must be on same WiFi
 
-## Congratulations! :tada:
+---
 
-You've successfully run and modified your React Native App. :partying_face:
+# 📚 Learn More
 
-### Now what?
+- [https://reactnative.dev](https://reactnative.dev)
+- [https://reactnavigation.org](https://reactnavigation.org)
+- [https://nativewind.dev](https://nativewind.dev)
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+---
 
-# Troubleshooting
+# 👨‍💻 Author
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+Hari Om 🚀
 
-# Learn More
+```
 
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+```

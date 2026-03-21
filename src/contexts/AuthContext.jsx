@@ -81,7 +81,7 @@ const AuthProviderContent = ({ children }) => {
     try {
       setLoading(true);
 
-      const res = await axios.post(`${backendURL}/api/auth/signup-mobile`, {
+      const res = await axios.post(`${backendURL}/api/auth/signup`, {
         name,
         email,
         password,
