@@ -61,11 +61,11 @@ const AppStack = () => (
 // 🔗 DEEP LINKING
 //
 const linking = {
-  prefixes: ['auth-app://'],
+  prefixes: ['auth-app://', 'https://jwt-authhh.netlify.app'],
   config: {
     screens: {
-      Verify: 'verify',
-      ResetPassword: 'reset-password',
+      Verify: 'auth/verify',
+      ResetPassword: 'auth/reset-password',
     },
   },
 };

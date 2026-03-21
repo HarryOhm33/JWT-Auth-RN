@@ -3,10 +3,11 @@ import axios from 'axios';
 import * as Keychain from 'react-native-keychain';
 import Toast from 'react-native-toast-message';
 import { Linking } from 'react-native';
+import Config from 'react-native-config';
 
 // const backendURL = 'http://10.89.46.11:8001'; // For local network (replace with your machine's IP)
 // const backendURL = 'http://10.0.2.2:8001'; // For Android emulator
-const backendURL = 'https://jwt-auth-jgew.onrender.com'; // For production (Render) - 🔥 UPDATE THIS WITH YOUR RENDER URL
+const backendURL = Config.BACKEND_URL; // For production (Render) - 🔥 UPDATE THIS WITH YOUR RENDER URL
 
 const AuthContext = createContext();
 
@@ -185,10 +186,9 @@ const AuthProviderContent = ({ children }) => {
   // ✅ FORGOT PASSWORD
   const forgotPassword = async email => {
     try {
-      const res = await axios.post(
-        `${backendURL}/api/auth/forgot-password-mobile`,
-        { email },
-      );
+      const res = await axios.post(`${backendURL}/api/auth/forgot-password`, {
+        email,
+      });
 
       Toast.show({
         type: 'success',
