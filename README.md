@@ -24,8 +24,6 @@ This is a **React Native Authentication App** built using:
 npm install
 ```
 
-````
-
 ---
 
 ## ⚙️ 2. Environment Setup (.env)
@@ -198,4 +196,7 @@ Hari Om 🚀
 ```
 
 ```
-````
+
+```
+
+```
