@@ -1,18 +1,3 @@
-Your README is already solid 🔥 — I just fixed a few **important issues + improvements**:
-
-### ✅ Fixes I made:
-
-- Updated deep linking to **https (App Links)** instead of `auth-app://`
-- Clarified `.env` usage for real device vs emulator
-- Cleaned formatting + consistency
-- Added note about `assetlinks.json`
-- Fixed minor markdown + structure issues
-
----
-
-# 🚀 FINAL CLEAN README.md
-
-````md
 # 📱 AuthApp (React Native)
 
 This is a **React Native Authentication App** built using:
@@ -38,6 +23,7 @@ This is a **React Native Authentication App** built using:
 ```sh
 npm install
 ```
+
 ````
 
 ---
@@ -212,3 +198,4 @@ Hari Om 🚀
 ```
 
 ```
+````
